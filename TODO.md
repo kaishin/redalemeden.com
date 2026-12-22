@@ -472,6 +472,8 @@ Items are ordered; each is one focused pull request.
       conference social card).
 - [ ] Align the landing page backstory with the new intro timeline (Orange,
       Yabie).
+- [x] Write the "Stop Installing Remote Agent Skills" post (skills.sh
+      LeaderboardCoup incident, skill rot research).
 
 ## Not ready
 

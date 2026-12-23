@@ -4,7 +4,7 @@ import NavigationLayout from "@layouts/NavigationLayout.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import PostNavigation from "@components/PostNavigation.astro";
 import type { PostLink } from "@lib/adjacent";
-import { SITE_AUTHOR, SITE_URL } from "@consts";
+import { SITE_AUTHOR, SITE_TAGLINE, SITE_URL } from "@consts";
 
 type Props = (
   | CollectionEntry<"blog">["data"]
@@ -43,7 +43,9 @@ const structuredData = {
   author: {
     "@type": "Person",
     name: SITE_AUTHOR,
+    jobTitle: SITE_TAGLINE,
     url: SITE_URL,
+    image: new URL("/logo-bg.jpg", Astro.site).href,
   },
   url: canonicalURL.href,
   mainEntityOfPage: {

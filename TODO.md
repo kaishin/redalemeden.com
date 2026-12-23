@@ -666,6 +666,20 @@ link (dead → Wayback snapshot, no snapshot → plain text), then remove the
 - [x] Add a `draft` frontmatter flag (hidden from production builds, shown in
       `pnpm dev`) and mark the Michael Jackson post as a draft.
 
+- [x] Redesign the 2027 social card in Sketch ("Social 2027" page) with the
+      site's current palette and the pixel avatar, then export it to
+      `public/social-cards/default.jpg`.
+- [x] Derive `twitter-header` and `social-card-background` on the "Social 2027"
+      Sketch page from the edited 2027 social card, and re-export the edited
+      card to `public/social-cards/default.jpg`.
+- [x] Replace the old purple and yellow icons (favicons, touch icons, Android
+      icons, feed icon) and icon colors with the green pixel avatar.
+- [x] Replace the rotating header taglines with "Prompteur Extraordinaire" and
+      add it to the site description, author bio, keywords, and post author
+      structured data.
+- [x] Add image size and alt text meta tags for the default social card in
+      `BaseLayout.astro`. Pages with a custom image do not get them.
+
 ## Astro 6 Upgrade (superseded)
 
 The site has already upgraded to Astro 7 (see Shipped above). This earlier

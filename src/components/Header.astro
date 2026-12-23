@@ -1,4 +1,6 @@
 ---
+import { SITE_TAGLINE } from "@consts";
+
 const { isPost = false } = Astro.props;
 ---
 
@@ -17,54 +19,14 @@ const { isPost = false } = Astro.props;
         Reda Lemeden
       </h1>
     )}
-    <p class="px-8 text-xs tracking-wide text-[var(--muted-text)] italic">
-      <span id="subtitle"></span>
-      <noscript>Indie Software Developer</noscript>
+    <p
+      lang="fr"
+      class="px-8 text-xs tracking-wide text-[var(--muted-text)] italic"
+    >
+      {SITE_TAGLINE}
     </p>
   </a>
 </header>
-
-<script>
-  const subtitles = [
-    "Software Developer",
-    "Pixel Counter",
-    "Gamer Dad",
-    "Prompt Mage",
-    "Lifelong Learner",
-    "開発の何でも屋",
-  ];
-
-  const JAPANESE_PATTERN =
-    /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
-
-  const subtitleElement = document.getElementById("subtitle");
-
-  function buildSubtitleSpan(text: string): HTMLSpanElement {
-    const span = document.createElement("span");
-    if (JAPANESE_PATTERN.test(text)) {
-      span.setAttribute("lang", "ja");
-    }
-    span.textContent = text;
-    return span;
-  }
-
-  if (subtitleElement) {
-    // Get two different random subtitles
-    const firstIndex = Math.floor(Math.random() * subtitles.length);
-    let secondIndex = Math.floor(Math.random() * subtitles.length);
-
-    // Ensure we don't pick the same subtitle twice
-    while (secondIndex === firstIndex) {
-      secondIndex = Math.floor(Math.random() * subtitles.length);
-    }
-
-    subtitleElement.append(
-      buildSubtitleSpan(subtitles[firstIndex]),
-      " & ",
-      buildSubtitleSpan(subtitles[secondIndex]),
-    );
-  }
-</script>
 
 <style>
   .mask-sakigake {

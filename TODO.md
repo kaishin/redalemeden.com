@@ -425,7 +425,7 @@ Items are ordered; each is one focused pull request.
       errors, follows the system scheme, and the selector switches the theme
       for the session; with storage available, saved choices persist and
       System clears them, as now.
-- [ ] Send the old This Week I Learned URLs to their issue on the TWIL page (Tasker #421)
+- [x] Send the old This Week I Learned URLs to their issue on the TWIL page (Tasker #421)
       The 12 redirects `/blog/2020/this-week-i-learned-21` to `-32` in
       `astro.config.mjs` all point at `/experiments/twil`, so old links land at
       the top of a 32-issue page. Each issue heading
@@ -466,6 +466,18 @@ Items are ordered; each is one focused pull request.
 - [ ] Integrate turnstile in contact form (Need to revert d551ee9b3bf2631ba3790d005cb5efd3699b3534)
 - [x] Add JSON feed for Derived Data blog (mirrors existing main blog JSON feed
       if present)
+- [x] Rewrite the landing page copy (`src/pages/index.mdx`)
+      New intro: career timeline (Orange, Yabie, clients, Circle) and
+      multi-agent work, in an authoritative first-person voice. Shorter
+      backstory. Four Rays and the conference link are not on the page.
+- [x] Add the Generative AI and Algorithmic Manipulation conference (KTH,
+      28–29 January 2027) to Projects and drop Dash Icon
+      (`src/components/ProjectGrid.astro`, card image cropped from the
+      conference social card).
+- [ ] Align the landing page backstory with the new intro timeline (Orange,
+      Yabie).
+- [x] Write the "Stop Installing Remote Agent Skills" post (skills.sh
+      LeaderboardCoup incident, skill rot research).
 
 - [ ] Consider adding a cross-link from Derived Data posts back to the blog index
 

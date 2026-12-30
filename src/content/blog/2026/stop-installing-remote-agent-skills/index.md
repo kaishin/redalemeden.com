@@ -13,7 +13,7 @@ There is no shortage of places to get agent skills from these days. [skills.sh](
 
 Don't get me wrong, I used these semi-frequently myself earlier this year, so I get the appeal. Someone has already figured out how to make an agent review SQL migrations or write decent SwiftUI, so why waste tokens writing your own, right?
 
-## The Heist
+## The Incident
 
 Yesterday, JFrog [published its findings](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) on a campaign that flooded skills.sh with malicious skills, around 10,000 of them at last count. They borrowed the names of popular skills and racked up some 101 million installs, a number that JFrog believes to be artificial. At one point, the top trending skill on the site was a malicious `vercel-react-best-practices`.
 
@@ -21,7 +21,7 @@ Each one tells the agent to run a script upon installation, which then downloads
 
 Vercel has since [delisted the first wave](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh), but new ones were still popping up as of this writing. It isn't a one-off either: back in August, Zenity Labs [uncovered another campaign](https://www.businesswire.com/news/home/20260806707467/en/Zenity-Labs-Uncovers-1.7-Million-Install-Malicious-Skills-Campaign-and-Dozens-of-Malicious-AI-Agent-Ski) on the same directory with 1.7 million installs.
 
-## The Fine Print
+## The Cost of Skills
 
 Security is the most obvious reason to stop installing skills this way, but I'd advise against it even if none of the above had ever happened.
 
@@ -33,7 +33,7 @@ Then there is the million-dollar question of how well skills age. A [recent pape
 
 Unused skills aren't free either, since agents typically keep the name and description of every installed skill in context. It may be negligible when you have ten, but once you cross the hundred mark, it starts to add up. [Another study](https://arxiv.org/abs/2607.22520) found that a skill can alter an agent's behavior, sometimes for the worse, without ever being invoked.
 
-## Homegrown
+## Agentic Gardens
 
 I've come to think of agentic tools as a garden. Skills, prompts, and configuration files all need regular tending, and what you planted a few months ago may well be choking everything around it today. In a way, it's a new form of tech debt, except that it builds up in your setup rather than in your codebase. Installing skills by the dozen is a surefire way to let the weeds in.
 

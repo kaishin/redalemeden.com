@@ -39,6 +39,8 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm astro ...`                      | Run CLI commands like `astro add`, `astro check` |
 | `pnpm astro -- --help`                | Get help using the Astro CLI                     |
 | `./scripts/new-post.mjs "Post Title"` | Create a new blog post                           |
+| `pnpm edit-post <post>`               | Edit a post's text in the browser                |
+| `pnpm test`                           | Run the tests for the scripts                    |
 
 ## Assets
 

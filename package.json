@@ -10,7 +10,9 @@
     "astro": "astro",
     "check": "astro check --minimumFailingSeverity warning --minimumSeverity warning",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "edit-post": "node --experimental-strip-types scripts/edit-post/cli.ts",
+    "test": "node --experimental-strip-types --test 'scripts/**/*.test.ts'"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -34,10 +36,12 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.10.0",
     "@types/sanitize-html": "^2.16.1",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.0.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "satteri": "^0.10.5",
     "typescript": "^6.0.3"
   }
 }

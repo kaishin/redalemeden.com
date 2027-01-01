@@ -30,6 +30,12 @@ pnpm format:check
 
 # Create new blog post
 ./scripts/new-post.mjs "Post Title"
+
+# Edit a post's text in the browser; prints the edit as a diff when it is sent
+pnpm edit-post <post>
+
+# Tests for the scripts
+pnpm test
 ```
 
 ## Architecture

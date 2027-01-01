@@ -42,6 +42,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm check
 
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: pnpm test
+
       - name: Build
         if: ${{ !cancelled() }}
         run: pnpm build

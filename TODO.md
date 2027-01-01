@@ -487,6 +487,12 @@ Items are ordered; each is one focused pull request.
       structured data.
 - [x] Add image size and alt text meta tags for the default social card in
       `BaseLayout.astro`. Pages with a custom image do not get them.
+- [ ] Write the "Announcing xbridge" post (text is final; check `pubDate` before
+      publishing).
+- [x] Add an in-browser text editor for posts (`pnpm edit-post <post>`) that
+      sends the edited Markdown back to the agent that started it. The skill is
+      `.agents/skills/edit-post`. Used over Tailscale; not tested in Chrome or
+      Firefox.
 
 ## Not ready
 

@@ -7,7 +7,7 @@ tags:
   - Apple
   - AI
   - Programming
-pubDate: 2026-12-31
+pubDate: 2027-01-01
 ---
 
 [xbridge](https://4rays.net/xbridge) is a command-line tool that agents can use to control Xcode through Apple's official MCP bridge in order to build, run, and test Apple platform projects without resorting to other CLI tools. I've been dogfooding it since mid-April 2026, and a proper introduction is overdue.

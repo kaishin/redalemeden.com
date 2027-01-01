@@ -67,6 +67,8 @@ interface Block extends PageBlock {
   separator: string;
   /** Source range to delete with the block, if it can be deleted. */
   removal: [number, number] | null;
+  /** The fences around code, and where each one starts. */
+  fence: { marker: string; open: number; close: number } | null;
 }
 
 export interface Post {
@@ -239,6 +241,7 @@ class Reader {
       splitsInto: null,
       separator: "",
       removal: null,
+      fence: null,
     };
     const isPlain =
       isWhole &&
@@ -280,17 +283,19 @@ class Reader {
     // Indented code, such as in a list, does not match its source.
     if (!fence || fence[2] !== text || text === "") return;
     const start = nodeRange[0] + raw.indexOf("\n") + 1;
+    const end = start + text.length;
     this.blocks.push({
       id: this.blocks.length,
       tag: "pre",
       kind: "code",
       tree: [text],
       start,
-      end: start + text.length,
+      end,
       items: [],
       splitsInto: null,
       separator: "",
       removal: null,
+      fence: { marker: fence[1]!, open: nodeRange[0], close: end + 1 },
     });
   }
 
@@ -630,6 +635,14 @@ function writeCode(element: InlineElement, inner: string): string {
   return `${longer} ${inner} ${longer}`;
 }
 
+/** What a code fence needs so that no line of the code closes it. */
+function fenceExtension(marker: string, code: string): string {
+  const closing = new RegExp(`^ {0,3}(${marker}+)[ \\t\\r]*$`, "gm");
+  const runs = [...code.matchAll(closing)].map((match) => match[1]!.length);
+  const missing = Math.max(0, ...runs.map((run) => run + 1 - marker.length));
+  return marker[0]!.repeat(missing);
+}
+
 function hasContent(post: Post, tree: Tree): boolean {
   return tree.some((node) =>
     typeof node === "string"
@@ -695,6 +708,14 @@ export function applyEdits(post: Post, state: BlockState[]): EditResult {
     if (written.length === 1 && written[0] === original) continue;
     const isKept = !item.tree && !item.isGone;
     changes += Math.max(1, written.length - (isKept ? 1 : 0));
+    const extension = block.fence
+      ? fenceExtension(block.fence.marker, written[0] ?? "")
+      : "";
+    if (block.fence && extension) {
+      for (const start of [block.fence.open, block.fence.close]) {
+        replacements.push({ start, end: start, text: extension });
+      }
+    }
     if (written.length > 0) {
       const text = written.join(block.separator || "\n\n");
       replacements.push({ start: block.start, end: block.end, text });
@@ -710,7 +731,8 @@ export function applyEdits(post: Post, state: BlockState[]): EditResult {
   }
 
   let markdown = source;
-  for (const { start, end, text } of replacements.reverse()) {
+  replacements.sort((a, b) => b.start - a.start);
+  for (const { start, end, text } of replacements) {
     markdown = markdown.slice(0, start) + text + markdown.slice(end);
   }
   if (replacements.length > 0) {

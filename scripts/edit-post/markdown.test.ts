@@ -113,6 +113,34 @@ test("edits fenced code without escaping", () => {
   );
 });
 
+test("lengthens code fences that the edited code would close", () => {
+  const cases = [
+    ["```", "a\n```\nb", "````"],
+    ["```", "a\n`````\nb", "``````"],
+    ["```", "a\n   ```  \nb", "````"],
+    ["````", "a\n````\nb", "`````"],
+    ["~~~", "a\n~~~\nb", "~~~~"],
+    // These lines do not close the block.
+    ["```", "a\n```js\nb", "```"],
+    ["```", "a\n    ```\nb", "```"],
+    ["```", "a\n~~~\nb", "```"],
+    ["````", "a\n```\nb", "````"],
+  ] as const;
+  for (const [fence, code, expected] of cases) {
+    const write = (marks: string, text: string) =>
+      `One.\n\n${marks}sh\nls\n${marks}\n\n${marks}sh\n${text}\n${marks}\n\nEnd.\n`;
+    const { body, notes } = edit(write(fence, "pwd"), 2, () => code);
+    const first = `${fence}sh\nls\n${fence}`;
+    const second = `${expected}sh\n${code}\n${expected}`;
+    assert.equal(body, `One.\n\n${first}\n\n${second}\n\nEnd.\n`);
+    assert.deepEqual(notes, []);
+    assert.deepEqual(
+      parsePost(FRONT + body).blocks.map(({ tree }) => tree),
+      [["One."], ["ls"], [code], ["End."]],
+    );
+  }
+});
+
 test("splits a paragraph inside a link", () => {
   const post = parsePost(
     `${FRONT}One [two three](https://a.b) four.\n\nEnd.\n`,

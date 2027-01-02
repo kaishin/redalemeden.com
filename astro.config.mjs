@@ -90,6 +90,7 @@ export default defineConfig({
       "/derived-data/2021/wwdc-21-session-notes/",
     "/blog/2022/ditching-docker-desktop-apple-silicon":
       "/derived-data/2022/ditching-docker-desktop-apple-silicon/",
+    "/blog/2027/announcing-xbridge": "/derived-data/2027/announcing-xbridge/",
     "/microblog/": "/experiments/microblog",
     "/frequent-typos": "/experiments/frequent-typos",
     "/writing/chrome-no-more": "/blog/2019/we-need-chrome-no-more/",

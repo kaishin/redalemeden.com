@@ -488,6 +488,8 @@ Items are ordered; each is one focused pull request.
 - [x] Add image size and alt text meta tags for the default social card in
       `BaseLayout.astro`. Pages with a custom image do not get them.
 - [x] Write the "Announcing xbridge" post.
+- [x] Move the "Announcing xbridge" post from the blog to Derived Data, and
+      redirect the old blog URL.
 - [x] Add an in-browser text editor for posts (`pnpm edit-post <post>`) that
       sends the edited Markdown back to the agent that started it. The skill is
       `.agents/skills/edit-post`. Used over Tailscale; not tested in Chrome or
